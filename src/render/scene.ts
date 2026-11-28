@@ -272,8 +272,15 @@ export class DuelView {
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false }));
-    sprite.scale.set(4.4, 1.1, 1);
-    sprite.position.set(0, 1.9, this.bowZ(side) + (side === 'A' ? -depth : depth));
+    // A's label sits low near its own stern, B's high above the far hull: at one height the two
+    // sprites stack on screen and read as one word. Portrait screens are narrow, so shrink them.
+    const portrait = this.canvas.clientWidth < this.canvas.clientHeight;
+    sprite.scale.set(portrait ? 3.2 : 4.4, portrait ? 0.8 : 1.1, 1);
+    sprite.position.set(
+      0,
+      side === 'A' ? (portrait ? 0.7 : 1.05) : portrait ? 3.6 : 2.75,
+      this.bowZ(side) + (side === 'A' ? -depth : depth),
+    );
     return sprite;
   }
 
@@ -315,7 +322,12 @@ export class DuelView {
     const size = box.getSize(new THREE.Vector3());
     const span = Math.max(size.x, size.z, 10);
     const portrait = this.canvas.clientWidth < this.canvas.clientHeight;
-    this.camera.position.set(0, span * (portrait ? 1.05 : 0.66), span * (portrait ? 1.3 : 1));
+    // Straight down the lane axis the far hull hides behind the near one, so the camera sits off
+    // to the side as well as above: both decks stay in their own band of the screen.
+    const lateral = span * (portrait ? 0.55 : 0.62);
+    const height = span * (portrait ? 1.1 : 0.8);
+    const back = span * (portrait ? 1.25 : 0.72);
+    this.camera.position.set(lateral, height, back);
     this.controls.target.set(0, 0.5, 0);
     this.controls.update();
   }
