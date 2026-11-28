@@ -19,8 +19,13 @@ npm run preview  # serve the built game
 npm test         # rules-engine tests (vitest)
 ```
 
-The build is fully static — `dist/` can be dropped on GitHub Pages or any static host. The battlefield needs
-WebGL; a browser without it gets a plain message instead of a black screen.
+The build is fully static — `dist/` can be dropped on GitHub Pages or any static host, and pushing to `main` deploys
+it to <https://laesperantisto.github.io/Space_Duels/> via [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
+The battlefield needs WebGL; a browser without it gets a plain message instead of a black screen.
+
+`index.html` at the repo root is Vite source, not a page to open directly: its
+`<script type="module" src="./src/main.ts">` needs the dev server or the built bundle, so serving the repository
+as-is makes the browser fetch `main.ts` as a module and refuse it on the MIME type. Serve `dist/` instead.
 
 ---
 
