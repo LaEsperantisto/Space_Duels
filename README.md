@@ -1,65 +1,54 @@
 # Space Duels
 
-**Space Duels** is a strategy card game I originally invented as a tabletop concept and am now actively converting
-into a video game using **C++ and Qt**.
+**Space Duels** is a strategy card game I originally invented as a tabletop concept and am now converting into a
+video game. Two hulls face each other bow to bow; each lane is a little contest of power, and the first side with
+nothing left to break loses. This repository is the **browser remake** — TypeScript, Vite and Three.js. The
+previous C++ and Qt implementation is kept in this repository's git history, and is what the card numbers came from.
 
-The game focuses on tactical ship layouts, card-based combat, and head-to-head duels between opposing spaceships.
-
----
-
-## Project Status
-
-**Ultra pre-alpha**
-
-This project is very early in development.  
-Core mechanics, rendering, and architecture are still evolving, and breaking changes should be expected.
-
-At this stage:
-
-- Gameplay is incomplete
-- Assets are placeholder
-- APIs and file structure are not stable
+Complete tabletop guide: <https://space-duels.fandom.com/wiki/Space_Duels_Wiki>
 
 ---
 
-## Technologies
+## Run it
 
-- Language: C++
-- Framework: Qt 6 (Widgets)
-- Rendering: Custom Qt-based drawing
-- Original UI: ncurses (now being migrated to Qt)
-
----
-
-## Dependencies
-
-- Qt 6  
-  Required modules:
-    - Qt6::Widgets
-    - Qt6::Gui
-    - Qt6::Core
-
-The project is intended to be cross-platform and should build on:
-
-- Linux
-- Windows
-- macOS
-
-(Tested primarily on Linux at the moment.)
-
----
-
-## Building (early outline)
-
-Build instructions may change frequently, but a typical CMake-based setup may look like this:
-
-```bash
-mkdir build
-cd build
-cmake ..
-make
+```sh
+npm install
+npm run dev      # dev server
+npm run build    # typecheck + production bundle in dist/
+npm run preview  # serve the built game
+npm test         # rules-engine tests (vitest)
 ```
 
-## Complete Guide
+The build is fully static — `dist/` can be dropped on GitHub Pages or any static host. The battlefield needs
+WebGL; a browser without it gets a plain message instead of a black screen.
 
-Go to https://space-duels.fandom.com/wiki/Space_Duels_Wiki for the complete guide.
+---
+
+## How it works
+
+- **Hulls are grids.** A hull is up to 5 x 5 cells, one Hub, and enough Thrusters to lift everything else
+  (a hull may not weigh more than its Thrusters can carry). Rows run stern to bow; columns are lanes.
+- **Lanes are contests.** Each round, every lane compares power. The winner's round type — Ballistic (Turrets),
+  Explosive (Mortars), Energy (Lances) — enters the loser's bow and travels inward until it is spent. Empty cells
+  and debris let it through; a card of equal or higher rank resists it.
+- **Cards flip before they die.** A hit turns a card into a Flipped card, which still weighs on the hull and can be
+  repaired with the energy a Round-swallower captured. The Hub takes two hits: the Debris of Hub is the second.
+- **Ranks and Levels.** Rank sets power, resistance and weight; a Turret's Level is added straight onto its power.
+  The card numbers come from the original C++ sources, with one deliberate departure: only weapons shoot, so Walls
+  and Thrusters no longer fire Ballistic rounds back.
+- **Everything is procedural.** No downloaded assets: hulls, modules, textures, star field and the sound effects are
+  generated in code (`src/render`, `src/game/audio.ts`).
+
+| Module | What it owns |
+| --- | --- |
+| `src/game` | cards, hulls, the lane/round duel, energy, hull codec, bots, localStorage save |
+| `src/render` | the Three.js battlefield, procedural models, effects, 2D hull schematics |
+| `src/ui` | screens: menu, bot picker, shipyard editor, options, rules, battle HUD |
+
+---
+
+## Project status
+
+**Playable, single player.** Battle the eight bots, build and save hulls in the shipyard, watch the duel replay with
+speed controls, camera, log and card inspection. Not done yet: multiplayer, campaign, and any art beyond the
+procedural placeholders.

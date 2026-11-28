@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#070b16" />
+    <meta
+      name="description"
+      content="Space Duels - a 3D card-based spaceship duel game, playable in the browser"
+    />
+    <title>Space Duels</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="stage" aria-label="Space Duels battle view"></canvas>
+
+      <div class="screen" id="screen-boot">
+        <div class="boot">
+          <div class="title">Space Duels</div>
+          <p class="tagline">Loading the shipyard&hellip;</p>
+        </div>
+      </div>
+
+      <div class="screen" id="screen-menu" hidden>
+        <div class="menu">
+          <h1 class="title">Space Duels</h1>
+          <p class="tagline">Two hulls. Six lanes. One Hub each.</p>
+          <div class="menu-buttons">
+            <button class="btn primary" data-go="bots">Battle a bot</button>
+            <button class="btn" data-go="yard">Shipyard</button>
+            <button class="btn" data-go="rules">How it works</button>
+            <button class="btn" data-go="options">Options</button>
+            <button class="btn" disabled>Multiplayer <span class="soon">in the works</span></button>
+          </div>
+          <p class="footnote" id="menu-footnote"></p>
+        </div>
+      </div>
+
+      <div class="screen" id="screen-bots" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Pick an opponent</h2>
+            <button class="btn small" data-go="menu">Back</button>
+          </div>
+          <div class="field">
+            <label for="my-hull">Your hull</label>
+            <select id="my-hull"></select>
+          </div>
+          <div class="bot-grid" id="bot-grid"></div>
+          <div class="panel-foot">
+            <button class="btn" id="yard-link">Build a hull in the Shipyard</button>
+            <button class="btn primary" id="deploy">Deploy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen" id="screen-yard" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Shipyard</h2>
+            <button class="btn small" data-go="menu">Back</button>
+          </div>
+          <div class="yard">
+            <div class="yard-grid" id="yard-grid"></div>
+            <div class="yard-side">
+              <div class="field">
+                <label for="hull-name">Hull name</label>
+                <input id="hull-name" maxlength="18" value="Racer" />
+              </div>
+              <div class="field inline">
+                <button class="btn tiny" id="grid-narrow">&laquo;</button>
+                <button class="btn tiny" id="grid-wide">&raquo;</button>
+                <button class="btn tiny" id="grid-short">&and;</button>
+                <button class="btn tiny" id="grid-tall">&or;</button>
+              </div>
+              <div class="palette" id="palette"></div>
+              <div class="yard-readout" id="yard-readout"></div>
+              <div class="field inline wrap">
+                <button class="btn" id="save-hull">Save hull</button>
+                <button class="btn" id="clear-hull">Clear</button>
+                <button class="btn primary" id="use-hull">Use this hull</button>
+              </div>
+              <div class="saved" id="saved-hulls"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen" id="screen-rules" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>How it works</h2>
+            <button class="btn small" data-go="menu">Back</button>
+          </div>
+          <div class="rules" id="rules-body"></div>
+        </div>
+      </div>
+
+      <div class="screen" id="screen-options" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Options</h2>
+            <button class="btn small" data-go="menu">Back</button>
+          </div>
+          <div class="options" id="options-body"></div>
+        </div>
+      </div>
+
+      <div class="hud" id="hud" hidden>
+        <div class="hud-top" id="hud-top">
+          <div class="side a" id="hud-a"></div>
+          <div class="vs" id="hud-round">Round 0</div>
+          <div class="side b" id="hud-b"></div>
+        </div>
+        <div class="hud-bottom">
+          <div class="transport" id="transport">
+            <button class="btn tiny" id="ctl-start" title="From the beginning">|&#9668;</button>
+            <button class="btn tiny" id="ctl-step" title="Step one event">&#9658;|</button>
+            <button class="btn tiny" id="ctl-play" title="Play / pause">&#9658;</button>
+            <button class="btn tiny" id="ctl-speed">1&times;</button>
+            <button class="btn tiny" id="ctl-turn" title="Turn the camera">&#8635;</button>
+            <button class="btn tiny" id="ctl-log">Log</button>
+            <button class="btn tiny" id="ctl-exit">Leave</button>
+          </div>
+          <div class="card-info" id="card-info"></div>
+          <div class="log" id="log" hidden></div>
+        </div>
+        <div class="result" id="result" hidden></div>
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
